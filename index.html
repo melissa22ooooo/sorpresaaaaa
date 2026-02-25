@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pio Pío ❤️🐥</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+background:black;
+color:white;
+font-family:'Segoe UI',sans-serif;
+overflow:hidden;
+}
+
+/* Pantalla inicial */
+#intro{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:10;
+cursor:pointer;
+}
+
+#intro h1{
+font-size:28px;
+letter-spacing:2px;
+opacity:0.8;
+}
+
+/* Fondo imagen */
+.background{
+position:fixed;
+width:100%;
+height:100%;
+background:url('pio.jpg') center/cover no-repeat;
+animation:zoom 20s infinite alternate ease-in-out;
+filter:brightness(0.4);
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+/* Overlay */
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+/* Texto */
+.text{
+position:absolute;
+width:100%;
+top:50%;
+transform:translateY(-50%);
+text-align:center;
+font-size:32px;
+opacity:0;
+transition:2s;
+padding:20px;
+}
+
+.show{
+opacity:1;
+}
+
+/* Contador */
+#counter{
+position:absolute;
+bottom:30px;
+width:100%;
+text-align:center;
+font-size:16px;
+opacity:0.7;
+}
+
+/* Nota */
+#noteScene{
+position:absolute;
+width:100%;
+height:100%;
+background:url('nota.jpg') center/contain no-repeat;
+background-color:black;
+display:none;
+animation:fadeIn 3s forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+<h1>Toca para entrar al universo de Pio Pío ❤️🐥</h1>
+</div>
+
+<div class="background"></div>
+<div class="overlay"></div>
+
+<div class="text" id="text"></div>
+<div id="counter"></div>
+
+<div id="noteScene"></div>
+
+<script>
+
+const frases = [
+"Esta historia comenzó el 6 de enero de 2026...",
+"Pio Pío ❤️🐥",
+"Eres trabajador.",
+"Me encanta que seas motociclista 🏍️",
+"Me preocupa lo más mínimo que te pase.",
+"Siempre debes considerarte especial porque LO ERES.",
+"No eres una opción.",
+"Eres mi prioridad.",
+"Me gusta tu risa.",
+"Me gusta tu voz.",
+"Me gusta escucharte cuando te emocionas.",
+"Me gusta todo de ti.",
+"Eres muy bonito.",
+"Muy hermoso.",
+"Precioso.",
+"Te amo.",
+"Y te juro que esto es solo el comienzo."
+];
+
+let i = 0;
+const textElement = document.getElementById("text");
+
+function mostrarFrase(){
+if(i < frases.length){
+textElement.classList.remove("show");
+setTimeout(()=>{
+textElement.innerHTML = frases[i];
+textElement.classList.add("show");
+i++;
+},1000);
+} else {
+document.querySelector(".background").style.display="none";
+document.querySelector(".overlay").style.display="none";
+document.getElementById("noteScene").style.display="block";
+}
+}
+
+setInterval(mostrarFrase,5000);
+
+/* Contador desde 6 enero 2026 */
+const startDate = new Date("2026-01-06T00:00:00");
+
+function updateCounter(){
+const now = new Date();
+const diff = now - startDate;
+
+const days = Math.floor(diff / (1000*60*60*24));
+document.getElementById("counter").innerHTML =
+days + " días desde que comenzamos a hablar ❤️";
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+
+/* Música */
+document.getElementById("intro").addEventListener("click", function(){
+this.style.display="none";
+
+let iframe=document.createElement("iframe");
+iframe.src="https://www.youtube.com/embed/WBvMmwTLmD8?autoplay=1&loop=1&playlist=WBvMmwTLmD8";
+iframe.width="0";
+iframe.height="0";
+iframe.allow="autoplay";
+document.body.appendChild(iframe);
+});
+
+</script>
+
+</body>
+</html>
